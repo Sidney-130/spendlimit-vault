@@ -1,0 +1,20 @@
+[2026-03-01--22-40-04 INFO actix_server::builder] starting 5 workers
+[2026-03-01--22-40-04 INFO actix_server::server] Tokio runtime found; starting in existing Tokio runtime
+[2026-03-01--22-40-04 INFO actix_server::server] starting service: "actix-web-service-127.0.0.1:18488", workers: 5, listening on: 127.0.0.1:18488
+[2026-03-01--22-40-05 INFO parity_ws] Listening for new connections on 127.0.0.1:8900.
+[2026-03-01--22-40-39 INFO txtx::svm::deploy_program] [Recovery Instructions] - An ephemeral authority account will be created and funded to write to the buffer account.
+[2026-03-01--22-40-39 INFO txtx::svm::deploy_program] [Recovery Instructions] - Please save the following information in case the deployment fails and the account needs to be recovered:
+[2026-03-01--22-40-39 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority public key: 4baKBTWcZQwZCCGH2t21sUt3Z9eZdgkJx1Wp7MK3huSm
+[2026-03-01--22-40-39 INFO txtx::svm::deploy_program] [Recovery Instructions] - Ephemeral authority secret key: [210, 24, 39, 3, 153, 3, 153, 150, 109, 159, 130, 72, 191, 91, 221, 129, 94, 18, 134, 177, 152, 14, 183, 24, 210, 1, 254, 3, 253, 217, 96, 81, 53, 110, 121, 214, 130, 92, 53, 177, 158, 131, 79, 203, 9, 195, 158, 226, 74, 116, 99, 14, 110, 219, 94, 58, 209, 226, 181, 15, 75, 100, 139, 198]
+[2026-03-01--22-40-46 INFO txtx::svm::deploy_program] Account Created - Ephemeral authority account created and funded to write to buffer
+[2026-03-01--22-40-46 INFO txtx::svm::deploy_program] [Recovery Instructions] - Creating program buffer account at pubkey CvF4NHRUjq7fEihaoQxwcVzURFVXiS1diiyjtyTdPKAD
+[2026-03-01--22-40-47 INFO txtx::svm::deploy_program] Account Created - Program buffer account created
+[2026-03-01--22-41-00 INFO txtx::svm::deploy_program] Buffer Ready - Writing to buffer account is complete
+[2026-03-01--22-41-17 INFO txtx::svm::deploy_program] Program Created - Program FKWq1CgWbYSXeZdDXKa12mKYsW2FYhGYxcerioze5gjP has been deployed
+[2026-03-01--22-41-23 INFO txtx::svm::deploy_program] Complete - Ephemeral authority account closed and leftover funds returned to payer
+[2026-03-01--23-08-50 INFO actix_server::worker] shutting down idle worker
+[2026-03-01--23-08-50 INFO actix_server::worker] shutting down idle worker
+[2026-03-01--23-08-50 INFO actix_server::worker] shutting down idle worker
+[2026-03-01--23-08-50 INFO actix_server::worker] shutting down idle worker
+[2026-03-01--23-08-50 INFO actix_server::worker] shutting down idle worker
+[2026-03-01--23-08-50 INFO actix_server::accept] accept thread stopped
