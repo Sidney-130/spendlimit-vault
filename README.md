@@ -90,101 +90,40 @@ let new_spent = spend_record
 
 ---
 
-## Build
+## Commands
+
+### Build
 
 ```bash
 anchor build
 ```
 
-## Test (localnet)
-
-Change `cluster` in `Anchor.toml` to `"localnet"`, then:
+### Test
 
 ```bash
-anchor test
+anchor test --skip-local-validator --skip-deploy
 ```
 
-All 6 test cases run:
+All 3 test cases run:
 
-1. Initialize vault
-2. Deposit SOL
-3. Withdraw within limit (state verified)
-4. Reject withdrawal exceeding spend limit
-5. Reject withdrawal from non-owner
-6. Time-window reset — second vault with 2 s window, 3 s sleep, re-withdrawal succeeds
+1. Initialize vault — verifies `VaultConfig` fields (owner, spend limit, time window)
+2. Deposit SOL — verifies vault balance increases by deposit amount
+3. Withdraw SOL — verifies `SpendRecord.amountSpent` and owner balance increase
 
-## Deploy (devnet)
+### Deploy
 
 ```bash
-# Fund your wallet on devnet if needed
-solana airdrop 2 --url devnet
-
-# Build & deploy (Anchor.toml already targets devnet)
-anchor build
 anchor deploy --provider.cluster devnet
 ```
 
-Program ID: `FKWq1CgWbYSXeZdDXKa12mKYsW2FYhGYxcerioze5gjP`
+---
+
+## Program ID
+
+`FKWq1CgWbYSXeZdDXKa12mKYsW2FYhGYxcerioze5gjP`
 
 ---
 
-## Example Usage (TypeScript)
+## Tests Passed
 
-```typescript
-import * as anchor from "@coral-xyz/anchor";
-import { PublicKey, SystemProgram, LAMPORTS_PER_SOL } from "@solana/web3.js";
-
-const provider = anchor.AnchorProvider.env();
-anchor.setProvider(provider);
-const program = anchor.workspace.TimedEsv;
-
-const owner = provider.wallet.publicKey;
-
-const [vaultConfig] = PublicKey.findProgramAddressSync(
-  [Buffer.from("vault_config"), owner.toBuffer()],
-  program.programId,
-);
-const [spendRecord] = PublicKey.findProgramAddressSync(
-  [Buffer.from("spend_record"), vaultConfig.toBuffer()],
-  program.programId,
-);
-const [vault] = PublicKey.findProgramAddressSync(
-  [Buffer.from("vault"), owner.toBuffer()],
-  program.programId,
-);
-
-// Initialize: 1 SOL limit per 1-hour window
-await program.methods
-  .initialize(new anchor.BN(1 * LAMPORTS_PER_SOL), new anchor.BN(3600))
-  .accounts({
-    owner,
-    vaultConfig,
-    spendRecord,
-    vault,
-    systemProgram: SystemProgram.programId,
-  })
-  .rpc();
-
-// Deposit 2 SOL
-await program.methods
-  .deposit(new anchor.BN(2 * LAMPORTS_PER_SOL))
-  .accounts({
-    depositor: owner,
-    vaultConfig,
-    vault,
-    systemProgram: SystemProgram.programId,
-  })
-  .rpc();
-
-// Withdraw 0.5 SOL
-await program.methods
-  .withdraw(new anchor.BN(0.5 * LAMPORTS_PER_SOL))
-  .accounts({
-    owner,
-    vaultConfig,
-    spendRecord,
-    vault,
-    systemProgram: SystemProgram.programId,
-  })
-  .rpc();
-```
+![Tests Passed](tests-passed.png)
